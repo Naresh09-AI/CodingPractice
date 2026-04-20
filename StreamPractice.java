@@ -96,8 +96,11 @@ public class StreamPractice {
         public static void convertToSquares() {
                 List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
                 List<Integer> squares = numbers.stream()
-                                .map(n -> n * n)
-                                .toList();
+                                .map(n -> n * n) // Returns a stream consisting of the results of applying the given
+                                                 // function to the elements of this stream.
+                                .toList(); // collects the elements of the stream into a List. It is a terminal
+                                           // operation that triggers the processing of the stream and returns a List
+                                           // containing the results.
                 System.out.println("Squares: " + squares);
         }
 
@@ -117,8 +120,13 @@ public class StreamPractice {
                 List<Integer> numbers = Arrays.asList(5, 3, 12, 8, 15, 1);
                 Integer firstGreaterThan10 = numbers.stream()
                                 .filter(n -> n > 10)
-                                .findFirst()
-                                .orElse(null);
+                                .findFirst() // Optional<T> findFirst() is a terminal operation that returns an Optional
+                                             // describing the first element of this stream, or an empty Optional if the
+                                             // stream is empty. The behavior of this operation is explicitly
+                                             // nondeterministic; it is free to select any element in the stream. This
+                                             // allows for more efficient execution in parallel streams.
+                                .orElse(null); // Returns the first element of the stream that matches the given
+                                               // predicate, or null if no such element is found.
                 System.out.println("First number greater than 10: " + firstGreaterThan10);
         }
 
@@ -126,7 +134,14 @@ public class StreamPractice {
         public static void calculateSumOrProduct() {
                 List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5);
                 int sum = numbers.stream()
-                                .reduce(0, Integer::sum);
+                                .reduce(0, Integer::sum); // Performs a reduction on the elements of this stream,
+                                                          // usually used for aggregation operations. The first argument
+                                                          // is the identity value for the reduction (in this case, 0
+                                                          // for sum), and the second argument is a BinaryOperator that
+                                                          // takes two elements and produces a new value (in this case,
+                                                          // Integer::sum is a method reference that adds two integers
+                                                          // together). The result is the sum of all numbers in the
+                                                          // list.
                 int product = numbers.stream()
                                 .reduce(1, (a, b) -> a * b);
                 System.out.println("Sum: " + sum);
@@ -292,6 +307,8 @@ public class StreamPractice {
                                 .average()
                                 .orElse(0);
                 System.out.println("Average age: " + averageAge);
+                System.out.println(
+                                "================================calculateAverageAge================================");
         }
 
         // Partition numbers into two separate lists: one for even and one for odd.
@@ -301,6 +318,7 @@ public class StreamPractice {
                                 .collect(Collectors.partitioningBy(n -> n % 2 == 0));
                 System.out.println("Even numbers: " + partitionedNumbers.get(true));
                 System.out.println("Odd numbers: " + partitionedNumbers.get(false));
+                System.out.println("================================partitionNumbers================================");
         }
 
         // Group a list of words based on their character length.
@@ -309,6 +327,8 @@ public class StreamPractice {
                 Map<Integer, List<String>> groupedWords = words.stream()
                                 .collect(Collectors.groupingBy(String::length));
                 System.out.println("Grouped words by length: " + groupedWords);
+                System.out.println(
+                                "================================groupWordsByLength================================");
         }
 
         // Count the occurrences of each element in a list.
@@ -317,6 +337,7 @@ public class StreamPractice {
                 Map<String, Long> occurrences = elements.stream()
                                 .collect(Collectors.groupingBy(e -> e, Collectors.counting()));
                 System.out.println("Occurrences of each element: " + occurrences);
+                System.out.println("================================countOccurrences================================");
         }
 
         // Group employees by department and calculate the average salary for each
@@ -342,6 +363,8 @@ public class StreamPractice {
                                 .forEach((dept, avgSalary) -> System.out.printf(
                                                 "Department: %-15s | Avg Salary: $%.2f%n", dept,
                                                 avgSalary));
+                System.out.println(
+                                "================================groupEmployeesByDepartmentAndCalculateAverageSalary================================");
         }
 
         // Find the highest paid employee in each department (using maxBy).
@@ -365,6 +388,8 @@ public class StreamPractice {
                                 (dept, emp) -> System.out.printf(
                                                 "Department: %-15s | Highest Paid Employee: %s with Salary: $%.2f%n",
                                                 dept, emp.getName(), emp.getSalary()));
+                System.out.println(
+                                "================================findHighestPaidEmployeeByDepartment================================");
         }
 
         // Find all departments that have more than a specific number of employees
@@ -388,6 +413,8 @@ public class StreamPractice {
                                 .toList();
 
                 System.out.println("Departments with more than two employees: " + departmentsWithMoreThanTwoEmployees);
+                System.out.println(
+                                "================================findDepartmentsWithMoreThanTwoEmployees================================");
         }
 
         // Identify the department with the highest average salary.
@@ -411,6 +438,8 @@ public class StreamPractice {
                                 .orElse(null);
 
                 System.out.println("Department with the highest average salary: " + departmentWithHighestAverageSalary);
+                System.out.println(
+                                "================================findDepartmentWithHighestAverageSalary================================");
         }
 
         // Find the most frequent character inside a string.
@@ -443,6 +472,8 @@ public class StreamPractice {
 
                 firstNonRepeatingCharacter
                                 .ifPresent(c -> System.out.println("First non-repeating character: '" + c + "'"));
+                System.out.println(
+                                "================================findFirstNonRepeatingCharacter================================");
         }
 
         // Hard Level (Parts 1 & 2)
